@@ -55,7 +55,7 @@ dynatrace-webhook/
 ### 1. Configurar credenciales
 Asegúrate de definir los valores reales en los siguientes archivos antes de levantar los servicios:
 
-* **`hooks.json`**: Verifica que el valor de `X-Webhook-Token` coincida con el token configurado en Dynatrace.
+* **`hooks.json`**: El encabezado HTTP personalizado X-Webhook-Token enviado desde la acción HTTP de Dynatrace coincida con el token definido en hooks.json" para que quede exacto para tu equipo.
 * **`scripts/forward_to_airflow.sh`**: Configura las variables `AIRFLOW_USER`, `AIRFLOW_PASS`, `AIRFLOW_HOST` (`airflow.lab.local`) y `DAG_ID` (`dynatrace_webhook_listener`).
 
 ### 2. Construir la imagen del Webhook
