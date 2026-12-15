@@ -1,0 +1,28 @@
+[
+  {
+    "id": "dynatrace",
+    "execute-command": "/scripts/forward_to_airflow.sh",
+    "command-working-directory": "/scripts",
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true,
+    "pass-arguments-to-command": [
+      {
+        "source": "entire-payload"
+      }
+    ],
+    "trigger-rule": {
+      "and": [
+        {
+          "match": {
+            "type": "value",
+            "value": "8fjMF7KVmKlnbNlEVhZZ3RoFn27sXHLqnUgG3trW6Ym",
+            "parameter": {
+              "source": "header",
+              "name": "X-Webhook-Token"
+            }
+          }
+        }
+      ]
+    }
+  }
+]

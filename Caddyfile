@@ -1,0 +1,8 @@
+{
+    default_sni 3.238.6.24
+}
+
+https://3.238.6.24 {
+    tls internal
+    reverse_proxy /hooks/* 127.0.0.1:9000
+}
